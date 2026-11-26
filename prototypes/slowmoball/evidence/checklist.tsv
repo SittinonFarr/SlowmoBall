@@ -1,0 +1,19 @@
+L1	pass	evidence/play-slowmo.png	The play shot shows the near-black arena floor, the lit cyan player figure, orange balls with glowing trails and the deep-blue thrower ring at the edge; the slow-mo shot washes the world in the blue time-shift tint and stretches the trails
+L2	pass	evidence/nearest-game.txt	The note names Superhot, Beat Saber and graze bullet-hells as the nearest games and says how this one differs: third-person, no shooting, time on a limited meter refilled by close passes
+L3	pass	evidence/play.png	A 3D render from behind the player at the arena centre, looking out over the ring; the mouse turns the camera
+F1	pass	evidence/play.png	The camera sits behind the player figure at the arena centre and looks out over the thrower ring, a third-person view
+F2	pass	evidence/play.png	Throwers stand around the arena edge and balls fly in from different directions with glowing trails
+F3	pass	evidence/play.png	The run holds ArrowRight and the player figure has stepped off the arena centre; the movement is a quick sidestep, with no walking
+F4	pass	evidence/play-slowmo.png	The meter bar sits at the bottom of the screen with the label SHIFT - SLOW-MO | CLOSE PASSES REFILL IT, and the slow-mo shot shows the blue time-shift tint over the world
+F5	pass	evidence/gameover.png	The results screen reads Close passes: 1, so a near miss registered and refilled part of the meter
+F6	not_assessed	-	The scripted run stays in wave 1: a player who does not dodge dies at about 2.9 s, so no frame shows wave 2 or later; the growth itself is set in config.js (throwers 3 to 12, ball speed 9 to 26)
+F7	pass	evidence/gameover.png	The results screen reads YOU WERE HIT, Survived 2.9s - Wave 1, Close passes: 1, Best, and PRESS R TO TRY AGAIN: one hit ended the run, the score is the time survived, and R restarts
+S1	pass	evidence/play-slowmo.png	The slow-mo meter is in the slice: the meter bar and its label are on screen in play, and the slow-mo shot shows the meter draining with the blue tint
+S2	not_assessed	-	Wave escalation is in the slice in config.js (throwers 3 to 12, ball speed 9 to 26, a 20 s wave) but no frame shows a later wave: the scripted run dies in wave 1
+M1	pass	evidence/play.png	The player figure stands at the centre of the dark ring with the camera behind it
+M2	pass	evidence/play.png	Throwers around the edge have lobbed balls in with trails; the run mouse-turns and dodge-steps
+M3	pass	evidence/play.png	The meter label reads SHIFT - SLOW-MO | CLOSE PASSES REFILL IT, the one-line prompt to hold Shift
+M4	not_assessed	-	A single stop frame cannot show the flash and the meter refill at the first two-direction volley; the run stops at about 2.0 s of play
+C1	not_assessed	-	The scripted run never reaches wave 3: a player who does not dodge dies at about 2.9 s in wave 1
+C2	pass	evidence/gameover.png	The results screen reads YOU WERE HIT, Survived 2.9s - Wave 1, Close passes: 1, Best, and PRESS R TO TRY AGAIN: one ball ended the run, the score is the time survived, and the best time is kept
+C3	not_assessed	-	No frame shows a later wave, so the tighter read is not shown; the growth is set in config.js (throwers 3 to 12, ball speed 9 to 26)

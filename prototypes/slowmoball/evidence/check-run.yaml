@@ -1,0 +1,120 @@
+# The one-shot's small check (check-run/1).
+# Written by one-shot-check.sh --record: the results are /prototype's reading of
+# evidence/self-check.tsv; never edited by hand.
+kind: check-run/1
+engine: web
+browser: "HeadlessChrome/158.0.0.0"
+time: "2026-11-26 16:35:04"
+checks:
+  - id: boots
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: shot
+    result: pass
+    evidence:
+      - "evidence/play.png"
+  - id: outlines
+    result: pass
+    evidence:
+      - "evidence/figures.png"
+  - id: brief-words
+    result: pass
+    evidence:
+      - "evidence/brief-words.tsv"
+  - id: emoji
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: nearest-game
+    result: pass
+    evidence:
+      - "evidence/nearest-game.txt"
+brief_checklist:
+  - id: L1
+    result: pass
+    evidence: "evidence/play-slowmo.png"
+    item: "Look: A near-black arena floor; the player a lit cyan figure; balls hot orange-red with glowing trails so every incoming ball reads at a glance; throwers a deep-blue glowing ring at the arena edge. Slow-mo washes the world in a blue time-shift tint and stretches the trails — the signature moment. Every figure drawn, no emoji, no plain circles. *(palette and tints guessed from \"dark arena\")*"
+  - id: L2
+    result: pass
+    evidence: "evidence/nearest-game.txt"
+    item: "References: Superhot (time-power readability), Beat Saber (dark arena, neon), graze bullet-hells like Touhou (near-miss reward)."
+  - id: L3
+    result: pass
+    evidence: "evidence/play.png"
+    item: "View: 3D · Camera: third-person behind the player at the arena center; the mouse turns it."
+  - id: F1
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Mouse-look third-person camera behind the player at the arena center"
+  - id: F2
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Ring of throwers lobbing balls from many directions, with glowing trails"
+  - id: F3
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Dodge-step movement — quick sidesteps, no walking"
+  - id: F4
+    result: pass
+    evidence: "evidence/play-slowmo.png"
+    item: "Hold-button slow-mo with a draining meter and time-shift tint"
+  - id: F5
+    result: pass
+    evidence: "evidence/gameover.png"
+    item: "Near-miss graze that refills slow-mo"
+  - id: F6
+    result: not_run
+    mark: not assessed
+    why: "The scripted run stays in wave 1: a player who does not dodge dies at about 2.9 s, so no frame shows wave 2 or later; the growth itself is set in config.js (throwers 3 to 12, ball speed 9 to 26)"
+    item: "Escalating waves: faster balls, more throwers, first real trouble by wave 3"
+  - id: F7
+    result: pass
+    evidence: "evidence/gameover.png"
+    item: "One-hit death, survival-time score, instant restart"
+  - id: S1
+    result: pass
+    evidence: "evidence/play-slowmo.png"
+    item: "Slow-mo meter · in the slice"
+  - id: S2
+    result: not_run
+    mark: not assessed
+    why: "Wave escalation is in the slice in config.js (throwers 3 to 12, ball speed 9 to 26, a 20 s wave) but no frame shows a later wave: the scripted run dies in wave 1"
+    item: "Wave escalation · in the slice"
+  - id: M1
+    result: pass
+    evidence: "evidence/play.png"
+    item: "You spawn at the center of a dark ring, camera behind you."
+  - id: M2
+    result: pass
+    evidence: "evidence/play.png"
+    item: "A few throwers light up and lob slow practice balls; you mouse-turn and dodge-step."
+  - id: M3
+    result: pass
+    evidence: "evidence/play.png"
+    item: "A one-line prompt says hold Shift for slow-mo."
+  - id: M4
+    result: not_run
+    mark: not assessed
+    why: "A single stop frame cannot show the flash and the meter refill at the first two-direction volley; the run stops at about 2.0 s of play"
+    item: "By the first two-direction volley the storm is frantic and you burn slow-mo to read it — a near miss flashes and refills part of the meter *(details guessed)*."
+  - id: C1
+    result: not_run
+    mark: not assessed
+    why: "The scripted run never reaches wave 3: a player who does not dodge dies at about 2.9 s in wave 1"
+    item: "First real trouble lands by wave 3, when enough throwers fire from two directions at once that slow-mo is the only way to read the volley."
+  - id: C2
+    result: pass
+    evidence: "evidence/gameover.png"
+    item: "A loss costs the whole run — one ball ends it, and the score is only the time you survived — so each wave is do-or-die, with the best time kept for the next attempt."
+  - id: C3
+    result: not_run
+    mark: not assessed
+    why: "No frame shows a later wave, so the tighter read is not shown; the growth is set in config.js (throwers 3 to 12, ball speed 9 to 26)"
+    item: "From there balls keep getting faster and more throwers light up each wave, so the read gets tighter rather than the rules changing *(guessed)*."
+measures:
+  - id: step-time
+    value: 9.300
+    unit: ms
+    by: browser
+    detail: "mean 0.835 ms, slowest 9.300 ms, 194 steps"

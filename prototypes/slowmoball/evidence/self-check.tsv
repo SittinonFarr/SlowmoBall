@@ -1,0 +1,46 @@
+time	2026-11-26 16:35:04
+keep	lines	0	pinned	0
+briefword	3d	shown	evidence/play.png
+briefword	third-person	shown	evidence/play.png
+checklist	L1	pass	evidence/play-slowmo.png	Look: A near-black arena floor; the player a lit cyan figure; balls hot orange-red with glowing trails so every incoming ball reads at a glance; throwers a deep-blue glowing ring at the arena edge. Slow-mo washes the world in a blue time-shift tint and stretches the trails — the signature moment. Every figure drawn, no emoji, no plain circles. *(palette and tints guessed from "dark arena")*	The play shot shows the near-black arena floor, the lit cyan player figure, orange balls with glowing trails and the deep-blue thrower ring at the edge; the slow-mo shot washes the world in the blue time-shift tint and stretches the trails
+checklist	L2	pass	evidence/nearest-game.txt	References: Superhot (time-power readability), Beat Saber (dark arena, neon), graze bullet-hells like Touhou (near-miss reward).	The note names Superhot, Beat Saber and graze bullet-hells as the nearest games and says how this one differs: third-person, no shooting, time on a limited meter refilled by close passes
+checklist	L3	pass	evidence/play.png	View: 3D · Camera: third-person behind the player at the arena center; the mouse turns it.	A 3D render from behind the player at the arena centre, looking out over the ring; the mouse turns the camera
+checklist	F1	pass	evidence/play.png	Mouse-look third-person camera behind the player at the arena center	The camera sits behind the player figure at the arena centre and looks out over the thrower ring, a third-person view
+checklist	F2	pass	evidence/play.png	Ring of throwers lobbing balls from many directions, with glowing trails	Throwers stand around the arena edge and balls fly in from different directions with glowing trails
+checklist	F3	pass	evidence/play.png	Dodge-step movement — quick sidesteps, no walking	The run holds ArrowRight and the player figure has stepped off the arena centre; the movement is a quick sidestep, with no walking
+checklist	F4	pass	evidence/play-slowmo.png	Hold-button slow-mo with a draining meter and time-shift tint	The meter bar sits at the bottom of the screen with the label SHIFT - SLOW-MO | CLOSE PASSES REFILL IT, and the slow-mo shot shows the blue time-shift tint over the world
+checklist	F5	pass	evidence/gameover.png	Near-miss graze that refills slow-mo	The results screen reads Close passes: 1, so a near miss registered and refilled part of the meter
+checklist	F6	not_assessed	-	Escalating waves: faster balls, more throwers, first real trouble by wave 3	The scripted run stays in wave 1: a player who does not dodge dies at about 2.9 s, so no frame shows wave 2 or later; the growth itself is set in config.js (throwers 3 to 12, ball speed 9 to 26)
+checklist	F7	pass	evidence/gameover.png	One-hit death, survival-time score, instant restart	The results screen reads YOU WERE HIT, Survived 2.9s - Wave 1, Close passes: 1, Best, and PRESS R TO TRY AGAIN: one hit ended the run, the score is the time survived, and R restarts
+checklist	S1	pass	evidence/play-slowmo.png	Slow-mo meter · in the slice	The slow-mo meter is in the slice: the meter bar and its label are on screen in play, and the slow-mo shot shows the meter draining with the blue tint
+checklist	S2	not_assessed	-	Wave escalation · in the slice	Wave escalation is in the slice in config.js (throwers 3 to 12, ball speed 9 to 26, a 20 s wave) but no frame shows a later wave: the scripted run dies in wave 1
+checklist	M1	pass	evidence/play.png	You spawn at the center of a dark ring, camera behind you.	The player figure stands at the centre of the dark ring with the camera behind it
+checklist	M2	pass	evidence/play.png	A few throwers light up and lob slow practice balls; you mouse-turn and dodge-step.	Throwers around the edge have lobbed balls in with trails; the run mouse-turns and dodge-steps
+checklist	M3	pass	evidence/play.png	A one-line prompt says hold Shift for slow-mo.	The meter label reads SHIFT - SLOW-MO | CLOSE PASSES REFILL IT, the one-line prompt to hold Shift
+checklist	M4	not_assessed	-	By the first two-direction volley the storm is frantic and you burn slow-mo to read it — a near miss flashes and refills part of the meter *(details guessed)*.	A single stop frame cannot show the flash and the meter refill at the first two-direction volley; the run stops at about 2.0 s of play
+checklist	C1	not_assessed	-	First real trouble lands by wave 3, when enough throwers fire from two directions at once that slow-mo is the only way to read the volley.	The scripted run never reaches wave 3: a player who does not dodge dies at about 2.9 s in wave 1
+checklist	C2	pass	evidence/gameover.png	A loss costs the whole run — one ball ends it, and the score is only the time you survived — so each wave is do-or-die, with the best time kept for the next attempt.	The results screen reads YOU WERE HIT, Survived 2.9s - Wave 1, Close passes: 1, Best, and PRESS R TO TRY AGAIN: one ball ended the run, the score is the time survived, and the best time is kept
+checklist	C3	not_assessed	-	From there balls keep getting faster and more throwers light up each wave, so the read gets tighter rather than the rules changing *(guessed)*.	No frame shows a later wave, so the tighter read is not shown; the growth is set in config.js (throwers 3 to 12, ball speed 9 to 26)
+webgl	ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+browser	HeadlessChrome/158.0.0.0
+console	play	890	[.WebGL-0x45fc0061fc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+scene	play	0	title
+scene	play	1	play
+saved	play	170	localstorage	slowmoball-best
+measure	step-time	play	0.835	9.300	194
+lane	play	stop	3.2	19840
+console	play	0	[.WebGL-0x45fc0061fc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+console	play	0	[.WebGL-0x45fc0061fc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+uncaught	play	0
+text	play	html	22,21,56,42	24.0	18.35	inside	2.9
+text	play	html	56,21,101,42	24.0	18.35	inside	s
+text	play	html	101,21,157,42	24.0	13.60	inside	WAVE
+text	play	html	157,21,169,42	24.0	13.60	inside	1
+text	play	html	22,47,70,65	19.5	9.75	inside	BEST
+text	play	html	70,47,98,65	19.5	9.75	inside	2.9
+text	play	html	544,115,736,163	51.0	13.60	inside	WAVE 1
+text	play	html	496,187,784,213	25.5	16.77	inside	HOLD SHIFT FOR SLOW-MO
+text	play	html	525,656,755,694	19.5	12.73	inside	SHIFT — SLOW-MO     CLOSE PASSES REFILL IT
+screen	play	drawn
+shot	play	prototypes/slowmoball/evidence/play.png
+responds	changed	0

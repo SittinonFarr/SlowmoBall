@@ -1,7 +1,2 @@
-3d	Three.js 3D scene: dark arena, figures with depth, third-person orbit camera	evidence/play.png
-center	The player figure stands at the arena center; all action flows around them	evidence/play.png
-enemy around you	A ring of thrower figures encircles the arena edge, each facing the center	evidence/figures.png
-throw a ball from many direction	Throwers wind up an arm and lob balls at the player from 360 degrees, each with a glowing trail	evidence/play.png
-dodge	W A S D / arrows dodge-step: a quick impulse sidestep that slides back to the center	evidence/play.png
-slowmotion	Hold Shift: time eases to a quarter speed, the world takes a blue time-shift tint and the meter drains	evidence/play.png
-look around	Mouse (click to lock) turns the third-person camera around the player; threats arrive from behind too	evidence/play.png
+3d	The whole arena is a real 3D scene drawn by Three.js: a dark floor, a lit player figure, throwers around the edge and balls with depth and glowing trails	evidence/play.png
+third-person	The camera sits behind the player at the arena centre and looks out over the thrower ring; the mouse turns it	evidence/play.png
