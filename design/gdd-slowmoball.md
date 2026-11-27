@@ -41,6 +41,7 @@ SlowMoBall is a 3D wave-dodge arena game. You stand at the centre of a dark aren
 - **Analytics/accounts:** none. No trackers, no login, no data collection.
 - **Stack:** **Vite + three (npm) + TypeScript**. Static build output. Tests with **Vitest**; CI on **GitHub Actions** (run tests + production build on push).
 - **Repo layout:** real game in a new **`game/`** folder; the prototype stays frozen in `prototypes/slowmoball/`.
+- **Commands (recorded at scaffold):** run in `game/` — `npm run dev` (dev server), `npm test` (Vitest), `npm run typecheck`, `npm run build` → static `dist/` with **relative paths**, so the same bundle ships to both itch.io and Pages, `npm run preview`. Node 24 pinned via `game/.nvmrc`; CI (`.github/workflows/ci.yml`) runs typecheck + tests + build on every push.
 
 ---
 
