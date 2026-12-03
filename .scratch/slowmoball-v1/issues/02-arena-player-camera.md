@@ -6,11 +6,11 @@
 
 **Status:** ready-for-agent
 
-- [ ] Arena floor reads as a dark stage against the fog; built in code, layout values in config
-- [ ] Player figure stands lit at the arena centre, behind the factory seam (`makePlayer()`)
-- [ ] Third-person orbit camera behind the player: distance/height per GDD §5, pitch clamped
-- [ ] Mouse-look via pointer lock; sensitivity in config, exposed for the settings screen
-- [ ] Dodge-step: impulse + friction + centre spring + hard clamp at maxOffset (GDD §6)
-- [ ] No walking: no held-movement velocity; keys are impulses only
-- [ ] HUD shows survival time
-- [ ] Unit tests cover the dodge / spring / clamp math
+- [x] Arena floor reads as a dark stage against the fog; built in code, layout values in config
+- [x] Player figure stands lit at the arena centre, behind the factory seam (`makePlayer()`)
+- [x] Third-person orbit camera behind the player: distance/height per GDD §5, pitch clamped
+- [x] Mouse-look via pointer lock; sensitivity in config, exposed for the settings screen
+- [x] Dodge-step: impulse + friction + centre spring + hard clamp at maxOffset (GDD §6)
+- [x] No walking: no held-movement velocity; keys are impulses only
+- [x] HUD shows survival time
+- [x] Unit tests cover the dodge / spring / clamp math
