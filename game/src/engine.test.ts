@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Config } from './config'
 import { CONFIG } from './config'
-import { advance, createClock } from './engine'
+import { advance, createClock, easeTimeScale } from './engine'
 
 describe('advance — fixed-step accumulator (GDD §23)', () => {
   it('runs whole fixed steps and keeps the remainder for the next frame', () => {
@@ -60,5 +60,34 @@ describe('advance — fixed-step accumulator (GDD §23)', () => {
     advance(clock, 0.1, 1, custom, () => steps++) // 0.1 / 1e-5 = 10 000 → guard
     expect(steps).toBe(240)
     expect(clock.accumulator).toBeCloseTo(0.1 - 240 * custom.fixedStep, 8)
+  })
+})
+
+describe('easeTimeScale — real-time easing (GDD §6, §23)', () => {
+  it('moves toward the target without overshooting it', () => {
+    // One frame from full speed toward the death scale:
+    // 1 + (0.12 − 1) × min(1, 8/60) = 0.882666…
+    const eased = easeTimeScale(1, CONFIG.deathTimeScale, 1 / 60, CONFIG)
+    expect(eased).toBeCloseTo(0.8826667, 6)
+    expect(eased).toBeGreaterThan(CONFIG.deathTimeScale)
+    expect(eased).toBeLessThan(1)
+  })
+
+  it('converges on the target over about a second of real time', () => {
+    let scale = 1
+    for (let i = 0; i < 60; i++) scale = easeTimeScale(scale, CONFIG.deathTimeScale, 1 / 60, CONFIG)
+    expect(scale).toBeGreaterThan(CONFIG.deathTimeScale)
+    expect(scale).toBeLessThan(CONFIG.deathTimeScale + 0.01)
+  })
+
+  it('snaps exactly when a whole interval has elapsed (lerp factor clamped at 1)', () => {
+    expect(easeTimeScale(1, CONFIG.deathTimeScale, 0.5, CONFIG)).toBe(CONFIG.deathTimeScale)
+  })
+
+  it('eases back up as well as down', () => {
+    let scale = CONFIG.deathTimeScale
+    for (let i = 0; i < 60; i++) scale = easeTimeScale(scale, 1, 1 / 60, CONFIG)
+    expect(scale).toBeGreaterThan(0.99)
+    expect(scale).toBeLessThanOrEqual(1)
   })
 })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { normalizeDodgeKey } from './input'
+import { isRestartKey, normalizeDodgeKey } from './input'
 
 describe('normalizeDodgeKey — dodge bindings (GDD §5)', () => {
   it('maps WASD to the camera-relative directions', () => {
@@ -21,5 +21,20 @@ describe('normalizeDodgeKey — dodge bindings (GDD §5)', () => {
     expect(normalizeDodgeKey(' ')).toBeNull()
     expect(normalizeDodgeKey('r')).toBeNull()
     expect(normalizeDodgeKey('')).toBeNull()
+  })
+})
+
+describe('isRestartKey — R starts a new run instantly (GDD §13)', () => {
+  it('accepts R in either case', () => {
+    expect(isRestartKey('r')).toBe(true)
+    expect(isRestartKey('R')).toBe(true)
+  })
+
+  it('is no other key — dodge keys and modifiers do not restart', () => {
+    expect(isRestartKey('w')).toBe(false)
+    expect(isRestartKey('ArrowUp')).toBe(false)
+    expect(isRestartKey('Shift')).toBe(false)
+    expect(isRestartKey('Enter')).toBe(false)
+    expect(isRestartKey('')).toBe(false)
   })
 })

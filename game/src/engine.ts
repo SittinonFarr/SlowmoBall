@@ -19,6 +19,22 @@ export function createClock(): SimClock {
 }
 
 /**
+ * Ease the frame's time scale toward its target in *real* time
+ * (prototype frame loop: `timeScale += (target − timeScale) ×
+ * min(1, slowmoLerp × realDt)`). The GDD §6 death beat eases toward
+ * `deathTimeScale`; ticket 04's held slow-mo eases toward `slowmoScale`
+ * with the same one-liner.
+ */
+export function easeTimeScale(
+  current: number,
+  target: number,
+  realDt: number,
+  config: Pick<Config, 'slowmoLerp'>,
+): number {
+  return current + (target - current) * Math.min(1, config.slowmoLerp * realDt)
+}
+
+/**
  * Drain up to `maxStepsPerFrame` fixed steps from the accumulated delta.
  * Faithful to the prototype's frame loop: cap wall time, scale it, then
  * `while (acc >= fixedStep && guard…)` tick and subtract.

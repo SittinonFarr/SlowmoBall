@@ -34,6 +34,54 @@ export interface Config {
   cameraPitchMax: number
   mouseSensitivity: number
 
+  // Throwing (GDD §9, §23)
+  /** Ring radius the throwers stand on. Prototype-seeded (11). */
+  throwerRingRadius: number
+  /** Throwers in the ring at wave 1. Prototype-seeded (3); wave scaling joins at ticket 05. */
+  baseThrowers: number
+  /** Ball flight speed at wave 1. Prototype-seeded (9). */
+  baseBallSpeed: number
+  /** Seconds between throws at wave 1. Prototype-seeded (2.6). */
+  baseThrowCooldown: number
+  /** Wind-up telegraph duration. Prototype-seeded (0.45). */
+  telegraphTime: number
+  /** How much throws lead the player's dodge. Prototype-seeded (0.5). */
+  aimLead: number
+  /** Random aim jitter magnitude. Prototype-seeded (0.35). */
+  aimSpread: number
+  /** Arm return duration after a throw. Prototype-seeded (0.22). */
+  releaseTime: number
+  /** Initial cooldown factor floor: first cooldown = base × (this + rng). Prototype-seeded (0.3). */
+  cooldownInitMin: number
+  /** Post-throw cooldown factor floor: next = base × (this + rng × range). Prototype-seeded (0.75). */
+  cooldownJitterMin: number
+  /** Post-throw cooldown factor range. Prototype-seeded (0.5). */
+  cooldownJitterRange: number
+  /** Charge glow smoothing speed. Prototype-seeded (10). */
+  chargeSmoothing: number
+
+  // Balls & hit (GDD §8, §23)
+  ballRadius: number
+  /** Player hitbox radius; hit when within `hitRadius + ballRadius`. Prototype-seeded (0.8). */
+  hitRadius: number
+  /** Trail length, in seconds of flight. Prototype-seeded (0.5). */
+  trailLength: number
+  /** Aim/collision core height of the player. Prototype-seeded (0.95). */
+  playerCoreHeight: number
+  /** Balls are culled beyond `arenaRadius + this`. Prototype-seeded (9). */
+  ballCullMargin: number
+  /** Vertical cull band. Prototype-seeded (−4 … 30). */
+  ballCullYMin: number
+  ballCullYMax: number
+
+  // Run lifecycle (GDD §6, §23; prototype)
+  /** Real-time death-beat duration before the game-over screen. Prototype-seeded (1.0). */
+  deathDelay: number
+  /** Time scale eased toward while dying (GDD §6 death slow-mo). Prototype-seeded (0.12). */
+  deathTimeScale: number
+  /** Time-scale ease speed (GDD §23; slow-mo itself joins at ticket 04). */
+  slowmoLerp: number
+
   // Engine (GDD §23)
   /** Fixed simulation step in seconds. */
   fixedStep: number
@@ -65,6 +113,34 @@ export const CONFIG: Config = {
   cameraPitchMin: 0.12,
   cameraPitchMax: 0.9,
   mouseSensitivity: 0.0032,
+
+  // Throwing
+  throwerRingRadius: 11,
+  baseThrowers: 3,
+  baseBallSpeed: 9,
+  baseThrowCooldown: 2.6,
+  telegraphTime: 0.45,
+  aimLead: 0.5,
+  aimSpread: 0.35,
+  releaseTime: 0.22,
+  cooldownInitMin: 0.3,
+  cooldownJitterMin: 0.75,
+  cooldownJitterRange: 0.5,
+  chargeSmoothing: 10,
+
+  // Balls & hit
+  ballRadius: 0.45,
+  hitRadius: 0.8,
+  trailLength: 0.5,
+  playerCoreHeight: 0.95,
+  ballCullMargin: 9,
+  ballCullYMin: -4,
+  ballCullYMax: 30,
+
+  // Run lifecycle
+  deathDelay: 1.0,
+  deathTimeScale: 0.12,
+  slowmoLerp: 8,
 
   // Engine
   fixedStep: 1 / 60,
